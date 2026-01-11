@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MBA Admission Decision Support System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #003366;
+        }
+        label {
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0 15px 0;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #003366;
+            color: white;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0055aa;
+        }
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 6px;
+            background: #eef3f7;
+        }
+        .decision {
+            font-size: 22px;
+            font-weight: bold;
+        }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>MBA Admission DSS</h1>
+
+    <label>Undergraduate CGPA (%)</label>
+    <input type="number" id="degree" placeholder="e.g. 65">
+
+    <label>Entrance Test Percentile</label>
+    <input type="number" id="entrance" placeholder="e.g. 70">
+
+    <label>Years of Work Experience</label>
+    <input type="number" id="experience" placeholder="e.g. 2">
+
+    <label>HSC Stream</label>
+    <select id="stream">
+        <option value="science">Science</option>
+        <option value="commerce">Commerce</option>
+        <option value="arts">Arts</option>
+    </select>
+
+    <button onclick="evaluateApplicant()">Evaluate Applicant</button>
+
+    <div id="output" class="result" style="display:none;">
+        <p><strong>Success Score:</strong> <span id="score"></span>%</p>
+        <p class="decision" id="decision"></p>
+        <p id="explanation"></p>
+    </div>
+</div>
+
+<footer>
+    MBA Admission Decision Support System | Academic Prototype
+</footer>
+
+<script>
+function evaluateApplicant() {
+    let degree = parseFloat(document.getElementById("degree").value);
+    let entrance = parseFloat(document.getElementById("entrance").value);
+    let experience = parseFloat(document.getElementById("experience").value);
+    let stream = document.getElementById("stream").value;
+
+    if (isNaN(degree) || isNaN(entrance) || isNaN(experience)) {
+        alert("Please enter all numeric values.");
+        return;
+    }
+
+    // --- Simple predictive scoring model ---
+    let score = 0;
+
+    score += degree * 0.4;       // Academic performance
+    score += entrance * 0.4;     // Entrance test
+    score += experience * 5;     // Work experience bonus
+
+    if (stream === "science") score += 5;
+    if (stream === "commerce") score += 8;
+    if (stream === "arts") score += 3;
+
+    if (score > 100) score = 100;
+
+    let decision = "";
+    let explanation = "";
+
+    if (score >= 70) {
+        decision = "✅ ADMIT";
+        explanation = "Applicant shows strong academic and professional potential.";
+    } else if (score >= 50) {
+        decision = "⚠️ CONSIDER";
+        explanation = "Applicant meets minimum requirements but may need further evaluation.";
+    } else {
+        decision = "❌ REJECT";
+        explanation = "Applicant has low predicted probability of MBA success.";
+    }
+
+    document.getElementById("score").innerText = score.toFixed(1);
+    document.getElementById("decision").innerText = decision;
+    document.getElementById("explanation").innerText = explanation;
+    document.getElementById("output").style.display = "block";
+}
+</script>
+
+</body>
+</html>
